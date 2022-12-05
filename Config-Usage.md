@@ -4,9 +4,7 @@ You must create a class that has fields for all the data you want to retrieve fr
 
 Your config data class must have a constructor with no parameters that initializes the default config values. The first time someone plays with your mod, these values will be written to a config file that they can edit for future use. 
 
-### Supported Data Types
-
-Anything that can be serialized by Gson can be used in your config. Nested objects, collections, and maps are all fair game. I provide a few type adapters so some common vanilla classes are handled well: `CompoundTag` & `ItemStack`. You can add your own with `ConfigWrapper#withGson` but in general the defaults should be sufficient. Without a custom serializer, don't try to include registry objects, like Items, Blocks, or Entity Types, in your config. Instead have a `ResourceLocation` and retrieve the corresponding object when you need it. 
+See [Serialization](Serialization) for more information on what types of data are supported.
 
 ## Building a ConfigWrapper
 

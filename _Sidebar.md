@@ -1,6 +1,7 @@
 - [Home](Home)
 - [Installation](Installation)
 - [Case Studies](Case-Studies)
+- [Serialization](Serialization)
 - Config
    - [Features](Config)  
    - [Usage](Config-Usage)
@@ -16,7 +17,8 @@
 - Registry
    - [Features & Usage](Registry)  
    - [Alternatives](Registry-Alternatives)
-- [Entity Helper](Entity-Helper)
+- Helpers 
+   - [Entity](Entity-Helper)
 - [Future Plans](Future)
 
-## [Contact](http://moddingtutorials.org/discord)
+# [Contact](http://moddingtutorials.org/discord)

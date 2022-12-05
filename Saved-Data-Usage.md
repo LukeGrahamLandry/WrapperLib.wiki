@@ -11,6 +11,8 @@
 
 The return value of these can just be stored in a static variable for later use. The methods below are setup like a Builder so they can be chained. 
 
+See [Serialization](Serialization) for more information on what types of data are supported in your data class.
+
 ### saved 
 
 Call `DataWrapper#saved` to save the data to disk when the world is saved so it will persist across server restarts.

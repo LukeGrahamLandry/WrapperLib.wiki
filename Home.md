@@ -15,9 +15,9 @@ The api is split into several parts. All of which can be called from cross platf
 - [Registry](Registry): an api like Forge's deferred register that can be called from common code.
 - [Entity Helper](Entity-Helper): register entity attributes from common code. 
 
-A multi-platform [example mod](https://github.com/LukeGrahamLandry/WrapperLib/tree/1.19/example) that uses most of these features is provided for each supported version.  
+A multi-platform [example mod](https://github.com/LukeGrahamLandry/WrapperLib/tree/1.19/example) if you find it easier to learn from a practical example. 
 
-I also have a page comparing each of these part of WrapperLib to other modding APIs. If you know of any I'm missing let me know! (especially if you think they're nicer than mine, I'm always looking for ways it can improve).  
+I also have a page comparing each part of WrapperLib to other modding APIs. If you know of any I'm missing let me know! (especially if you think they're nicer than mine, I'm always looking for ways it can improve).  
 
 ## Contact
 

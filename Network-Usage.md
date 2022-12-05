@@ -15,9 +15,7 @@ When you're ready to send a packet, just create a new instance of your data clas
 ExampleMessage message = new ExampleMessage("test", 19);
 ```
 
-### Supported Data Types
-
-Anything that can be serialized by Gson can be sent over the network. Nested objects, collections, and maps are all fair game. I provide a few type adapters so some common vanilla classes are handled well: `CompoundTag` & `ItemStack`. You can add your own with `JsonHelper#addTypeAdapter` but in general the defaults should be sufficient.Without a custom serializer,  don't try to send game objects, like Items, Blocks, Entities or Tile Entities, over the network. Instead send an id/uuid/resourcelocation and retrieve the corresponding object in the handler. 
+See [Serialization](Serialization) for more information on what types of data are supported.
 
 ## Handling
 
@@ -105,7 +103,7 @@ class HighlightingWandItem extends Item {
 
 ## Version Handshake
 
-WrapperLib allows you to easily communicate the version of your mod's network protocol to the other side so you can catch incompatibilities quickly. You can register your (mod id, version) pair and when a player connects to a server they will be checked to see if their versions are compatible. Using this feature is completely optional, it's just a way to give a more meaningful error message instead of some strange packet parsing crash. 
+WrapperLib allows you to easily communicate the version of your mod's network protocol to the other side so you can catch incompatibilities quickly. You can register your (mod id, version) pair and when a player connects to a server they will be checked to see if their versions are compatible. **Using this feature is completely optional**, it's just a way to give a more meaningful error message instead of some strange packet parsing crash. 
 
 When a client connects, the server sends it a list of all the (mod id, version) pairs. The client then checks each of these against the corresponding `clientCheckVersion`, disconnecting if any fail. If all pass, the client sends all its (mod id, version) pairs. The server then checks each of these against the corresponding `checkServerVersion`, disconnecting if any fail. If all pass, the client is allowed to connect successfully. 
 
@@ -115,7 +113,7 @@ The basic usage will use the equals method to check the version. So the client a
 NetworkWrapper.handshake("examplemod", "1");
 ```
 
-You can also give it arbitrarily complex validation logic. In example below, the client will be willing to connect to any server but the server will only accept clients with a version below five. If an exception is thrown while running your version checking code, it will be treated the same as them returning false.
+You can also give it arbitrarily complex validation logic. If an exception is thrown while running your version checking code, it will be treated the same as them returning false. In example below, the client will be willing to connect to any server but the server will only accept clients with a version below five. 
 
 ```java
 NetworkWrapper.handshake("examplemod", "1", (versionOnServer) -> true, (versionOnClient) -> Integer.parseInt(versionOnClient) < 5);
