@@ -11,7 +11,7 @@
 
 The return value of these can just be stored in a static variable for later use. The methods below are setup like a Builder so they can be chained. 
 
-See [Serialization](Serialization) for more information on what types of data are supported in your data class.
+Even above 1.16, the data class can NOT be a `record` (the version of Gson shipped with Minecraft does not support them) or have an final fields. Since you need to have a no parameter constructor that sets default values anyway, the record limitation doesn't really add more code. See [Serialization](Serialization) for more information on what types of data are supported in your data class.
 
 ### saved 
 
@@ -69,10 +69,8 @@ This creates an item that will deal an extra heart of damage per Wither killed b
 public static PlayerDataWrapper<ExampleData> DATA = DataWrapper.player(ExampleData.class).saved().named(MOD_ID);
 
 // ExampleData.java
-public record ExampleData(int withersKilled){
-    public ExampleConfigData(){
-        this.withersKilled = 0;
-    }
+public class ExampleData {
+    public int withersKilled = 0;
 }
 
 // ForgeEventHandlers.java

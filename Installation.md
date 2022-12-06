@@ -14,17 +14,17 @@ repositories {
 
 ```groovy
 dependencies {
-    modImplementation group: 'ca.lukegrahamlandry.lib', name: 'WrapperLib-1.19-Fabric', version: '1.0.0'
+    modImplementation(group: 'ca.lukegrahamlandry.lib', name: 'WrapperLib-1.19-Fabric', version: '1.0.0') { transitive false }
 }
 ```
 
-> There is also a `WrapperLib-1.19-Common` artifact that can be used in the cross platform subproject of multi-loader mods.
+> There is also a `WrapperLib-1.19-Common` artifact that can be used in the cross platform subproject of multi-loader mods with architectury-loom. This references obfuscated names so it must be added as a `modImplementation` as well. 
 
 ### forgegradle
 
 ```groovy
 dependencies {
-    implementation group: fg.deobf('ca.lukegrahamlandry.lib', name: 'WrapperLib-1.19-Forge', version: '1.0.0')
+    implementation fg.deobf(group: ('ca.lukegrahamlandry.lib', name: 'WrapperLib-1.19-Forge', version: '1.0.0')) { transitive false }
 }
 ```
 
@@ -44,7 +44,7 @@ dependencies {
 
 **fabric.mod.json**
 
-```json
+```json5
 // ...
 "depends": {
   // ...

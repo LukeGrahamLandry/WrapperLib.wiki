@@ -1,8 +1,10 @@
 ## Config Data Class
 
-You must create a class that has fields for all the data you want to retrieve from your config file. If you aren't developing for 1.16, it can be a `record` which makes it much nicer. Json serialization will be handled automatically. 
+You must create a class that has fields for all the data you want to retrieve from your config file.
 
 Your config data class must have a constructor with no parameters that initializes the default config values. The first time someone plays with your mod, these values will be written to a config file that they can edit for future use. 
+
+Even above 1.16, it can NOT be a `record` (the version of Gson shipped with Minecraft does not support them) or have any final fields. Since you need to have a no parameter constructor that sets default values anyway, the record limitation doesn't really add more code.. Json serialization will be handled automatically. 
 
 See [Serialization](Serialization) for more information on what types of data are supported.
 
@@ -56,10 +58,8 @@ This creates an item that will deal a configurable amount of damage (item regist
 public static ConfigWrapper<ExampleConfigData> CONFIG = ConfigWrapper.server(ExampleConfigData.class).named(MOD_ID);
 
 // ExampleConfigData.java
-public record ExampleConfigData(int needleDamage){
-    public ExampleConfigData(){
-        this.needleDamage = 5;
-    }
+public class ExampleConfigData {
+    public int needleDamage = 5;
 }
 
 // NeedleItem.java

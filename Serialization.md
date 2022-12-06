@@ -2,12 +2,22 @@ The main purpose of WrapperLib is to avoid manually writing code to convert info
 
 WrapperLib approaches the task differently. First, your data object is converted into a JSON string by Gson (Google's library). Then, for sending over the network, we just call `FriendlyByteBuf#writeUft` on that string. For saving to NBT, we just call `CompoundTag#putString` on that string. To get the object back we just read out the one string and use Gson to convert it back into an object of a given class. Helpfully the Gson library that does the heavy lifting is included with Minecraft so you don't have to bundle it and make your jar bigger. 
 
-Gson is quite a popular library so you can read up on its docs to learn more about what types of objects it can deal with. Primitives, strings, enums, nested objects (where all fields are supported), collections, arrays, and maps are all fair game. For example, the data structure below would work fine. 
+Gson is quite a popular library so you can read up on its docs to learn more about what types of objects it can deal with. Primitives, strings, enums, nested objects (where all fields are supported), collections, arrays, and maps are all fair game. For example, the data structure below would work fine. Even above 1.16, the version of Gson shipped with Minecraft does NOT support `record`s. Your class cannot have `final` fields. 
 
 ```java
 enum C { D, E, F; }
-record B(int d, C e, Double f) {}
-record A(String a, Map<String, List<B>> b, B c){}
+
+class B {
+    int d;
+    C e;
+    Double f;
+}
+
+class A {
+    String a; 
+    Map<String, List<B>> b; 
+    B c;
+}
 ```
 
 ## Included Type Adapters 

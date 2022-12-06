@@ -50,7 +50,6 @@ BLOCKS.register("example", () -> new Block(BlockBehaviour.Properties.copy(Blocks
 - Attach your entity's renderer during registration. 
     - This will be ignored on the dedicated server without ever invoking the supplier (and trying to class load the renderer).
 
-
 ```java
 ENTITY.register("modded_cat", EntityType.Builder.of(Cat::new, MobCategory.MONSTER))
                 .withAttributes(Cat::createAttributes)

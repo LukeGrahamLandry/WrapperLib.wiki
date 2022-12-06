@@ -20,3 +20,5 @@
 - [ ] version adapters
 
 Replaces Forge's included config system.
+
+### See [Usage](Config-Usage) for details

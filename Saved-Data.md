@@ -8,3 +8,5 @@
 - [ ] option to sync player data only to its player's client not everyone 
 
 Replaces `WorldSavedData` and Forge capabilities but without the focus on mod interoperability.
+
+### See [Usage](Saved-Data-Usage) for details

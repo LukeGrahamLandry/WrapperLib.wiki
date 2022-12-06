@@ -1,13 +1,6 @@
 ## Creating a Message Class
 
-To send a packet you need to create a class that contains the data to be sent. 
-
-```java
-public record ExampleMessage(String name, int age) {
-}
-```
-
-> If you're developing for 1.16.5, records aren't available on Java 8 so you have write a normal class 
+To send a packet you need to create a class that contains the data to be sent. Even above 1.16, it can NOT be a `record` (the version of Gson shipped with Minecraft does not support them) or have any final fields. 
 
 When you're ready to send a packet, just create a new instance of your data class, this is the message that will be passed to WrapperLib to handle. 
 
@@ -24,7 +17,9 @@ You need to tell WrapperLib what code should be run when your packet message is 
 When implementing `ClientSideHandler`, it is safe to call client only code (`net.minecraft.client`) even though the class will be initialized on the server. The `handle` method is only called when the packet is received so anything referenced there will not be class loaded earlier. 
 
 ```java
-public record ExampleMessage(String name, int age) implements ClientSideHandler, ServerSideHandler {
+public class ExampleMessage implements ClientSideHandler, ServerSideHandler {
+    // fields & constructor omitted
+
     // ClientSideHandler
     @Override
     public void handle(){
@@ -79,7 +74,13 @@ This is the example from [the Fabric wiki's networking tutorial](https://fabricm
 
 ```java
 // HighlightPacket.java
-public record HighlightPacket(BlockPos target) implements ClientSideHandler {
+public class HighlightPacket(BlockPos target) implements ClientSideHandler {
+    BlockPos target;
+
+    public HighlightPacket(BlockPos target){
+        this.target = target;
+    }
+
     public void handle(){
         ClientBlockHighlighting.highlightBlock(MinecraftClient.getInstance(), this.target);
     }
