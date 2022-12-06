@@ -31,9 +31,12 @@ ITEMS.init();
 
 ## Helpers for Registering Related Objects
 
+Using these is optional. 
+
 ### Block 
 
-- Attach a `BlockItem` to your `Block`. You can also pass a constructor to this method if you want to use a custom block item of your own class. 
+- Attach a `BlockItem` to your `Block`.
+    - You can also pass a constructor to this method if you want to use a custom block item of your own class. 
 
 ```java
 BLOCKS.register("example", () -> new Block(BlockBehaviour.Properties.copy(Blocks.DIRT))).withItem();
@@ -41,9 +44,14 @@ BLOCKS.register("example", () -> new Block(BlockBehaviour.Properties.copy(Blocks
 
 ### EntityType 
 
-- Attach your entity's attributes during registration. 
 - Directly register an `EntityType.Builder` without manually calling the `build` method. 
+- Attach your entity's attributes during registration. 
+- Attach your entity's renderer during registration. 
+    - This will be ignored on the dedicated server without ever invoking the supplier (and trying to class load the renderer).
+
 
 ```java
-ENTITY.register("modded_cat", EntityType.Builder.of(Cat::new, MobCategory.MONSTER)).withAttributes(Cat.createAttributes());
+ENTITY.register("modded_cat", EntityType.Builder.of(Cat::new, MobCategory.MONSTER))
+                            .withAttributes(Cat::createAttributes)
+                            .withRenderer(() -> CatRenderer::new);
 ```

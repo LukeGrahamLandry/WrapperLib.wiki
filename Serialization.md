@@ -2,12 +2,12 @@ The main purpose of WrapperLib is to avoid manually writing code to convert info
 
 WrapperLib approaches the task differently. First, your data object is converted into a JSON string by Gson (Google's library). Then, for sending over the network, we just call `FriendlyByteBuf#writeUft` on that string. For saving to NBT, we just call `CompoundTag#putString` on that string. To get the object back we just read out the one string and use Gson to convert it back into an object of a given class. Helpfully the Gson library that does the heavy lifting is included with Minecraft so you don't have to bundle it and make your jar bigger. 
 
-Gson is quite a popular library so you can read up on its docs to learn more about what types of objects it can deal with. Primitives, strings, nested objects (where all fields are supported), collections, arrays, and maps are all fair game. For example, the data structure below would work fine. 
+Gson is quite a popular library so you can read up on its docs to learn more about what types of objects it can deal with. Primitives, strings, enums, nested objects (where all fields are supported), collections, arrays, and maps are all fair game. For example, the data structure below would work fine. 
 
 ```java
-enum C {  D, D, E; }
-record B(int c, C e) {}
-record A(String a, Map<String, List<B>> b, B b){}
+enum C { D, E, F; }
+record B(int d, C e, Double f) {}
+record A(String a, Map<String, List<B>> b, B c){}
 ```
 
 ## Included Type Adapters 
@@ -64,3 +64,5 @@ You must get the entity id, send that over the network, and retrieve the correct
 Entities also have a uuid that is consistent throughout the life of the entity. However, entities cannot be retrieved by uuid from a `ClientLevel`, only a `ServerLevel` (unless you use an access widener on `Level#getEntities` but even then there's no guarantee the entity will actually be loaded an individual client even if you know it exists on the server).  
 
 So using their id is suitable for networking and their uuid is suitable for server side only saved data. `ClientLevel` does allow retrieving players by uuid but again you run the risk of that player not being loaded on that client. I think it will often be easier to just include the (id or uuid) in your data structure and deal with retrieving the object manually on a case by case basis than dealing with writing situational type adapters.  
+
+Same story for Block Entities, you have to send the block position and retrieve it from the world again. Could write a type adapter for that tho if you feel inspired. 

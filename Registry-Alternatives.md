@@ -2,7 +2,7 @@ WIP page.
 
 ## architectury/architectury-api
 
-They provide a `Registrar` with almost the same api as my `RegistryWrapper` but a much more complex implementation (compare their 780 line [forge RegistriesImpl](https://github.com/architectury/architectury-api/blob/1.19.2/forge/src/main/java/dev/architectury/registry/registries/forge/RegistriesImpl.java) to my 70 line [forge RegistryWrapperImpl](https://github.com/LukeGrahamLandry/WrapperLib/blob/1.19/Forge/src/main/java/ca/lukegrahamlandry/lib/registry/forge/RegistryPlatformImpl.java))
+They provide a `Registrar` with almost the same api as my `RegistryWrapper` but a much more complex implementation (compare their 780 line [forge RegistriesImpl](https://github.com/architectury/architectury-api/blob/1.19.2/forge/src/main/java/dev/architectury/registry/registries/forge/RegistriesImpl.java) to my 60 line [forge RegistryWrapperImpl](https://github.com/LukeGrahamLandry/WrapperLib/blob/1.19/Forge/src/main/java/ca/lukegrahamlandry/lib/registry/forge/RegistryWrapperImpl.java))
 They also do a lot of work properly reimplementing deferred registers in common code for fabric projects to use (see [thier package](https://github.com/architectury/architectury-api/tree/1.19.2/common/src/main/java/dev/architectury/registry/registries) vs [my class](https://github.com/LukeGrahamLandry/WrapperLib/blob/1.19/Common/src/main/java/ca/lukegrahamlandry/lib/registry/RegistryWrapper.java)).
 My approach is to notice as early as possible if you're running on fabric and just pass it on to vanilla's code.
 My registry stuff is tiny enough that it can reasonably be shadowed.

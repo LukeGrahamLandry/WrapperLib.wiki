@@ -17,8 +17,7 @@
 - Registry
    - [Features & Usage](Registry)  
    - [Alternatives](Registry-Alternatives)
-- Helpers 
-   - [Entity](Entity-Helper)
+- [Helpers](Helpers)
 - [Future Plans](Future)
 
 # [Contact](http://moddingtutorials.org/discord)

@@ -61,8 +61,11 @@ If you accidentally send a packet message that does not implement a handler inte
 ## Sending a Packet
 
 - `NetworkWrapper.sendToServer(message)`
-- `NetworkWrapper.sendToAllClients(message)`
 - `NetworkWrapper.sendToClient(player, message)`
+
+There are also some helper methods for easily sending to some common groups of clients. 
+
+- `NetworkWrapper.sendToAllClients(message)`
 - `NetworkWrapper.sendToTrackingClients`: (level, message), (tile, message), (level, pos, message), (entity, message)
 - `NetworkWrapper.sendToTrackingAndSelf(player, message)`
 
@@ -119,3 +122,13 @@ You can also give it arbitrarily complex validation logic. If an exception is th
 NetworkWrapper.handshake("examplemod", "1", (versionOnServer) -> true, (versionOnClient) -> Integer.parseInt(versionOnClient) < 5);
 ```
 
+## toVanillaPacket
+
+- `NetworkWrapper.toVanillaPacket(message, isClientBound)`
+- `ServerSideHandler#toVanillaPacket` or `ClientSideHandler#toVanillaPacket`
+
+This is useful for interfacing with vanilla code. For example, if you create an entity and want to override `Entity#getAddEntityPacket` but include more information than a `ClientboundAddEntityPacket`, you can create a WrapperLib custom packet, with whatever information you want, that you convert directly into a packet vanilla can handle instead of figuring out the correct time to send it yourself. 
+
+> When adding an entity that does not extend `LivingEntity`, be aware that `Entity#recreateFromPacket` does NOT use the delta movement from `ClientboundAddEntityPacket` by default. 
+
+Can also use this for overriding `BlockEntity#getUpdatePacket` (you'll have to cast to `Packet<ClientGamePacketListener>`).

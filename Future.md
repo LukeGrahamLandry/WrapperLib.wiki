@@ -1,8 +1,9 @@
 Some ideas for new features that I may add to WrapperLib. None of these are set in stone and in general the extensions to current modules, listed on their feature pages, will be given priority. 
 
-## Register Commands 
+## Helpers 
 
-not actually interesting, just forwards to platform code for convenience 
+- [ ] register commands 
+- [ ] block and item colours 
 
 ## Version Adapters
 

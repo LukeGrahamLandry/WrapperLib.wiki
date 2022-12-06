@@ -13,7 +13,7 @@ The api is split into several parts. All of which can be called from cross platf
 - [Config](Config): allow players to configure mod features by editing json files.
 - [Saved Data](Saved-Data): save extra information with world data.
 - [Registry](Registry): an api like Forge's deferred register that can be called from common code.
-- [Entity Helper](Entity-Helper): register entity attributes from common code. 
+- [Helpers](Helpers): simple utilities for multi-platform mods.
 
 A multi-platform [example mod](https://github.com/LukeGrahamLandry/WrapperLib/tree/1.19/example) if you find it easier to learn from a practical example. 
 
