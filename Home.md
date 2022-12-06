@@ -35,8 +35,5 @@ I also have a page comparing each part of WrapperLib to other modding APIs. If y
   - Modified versions of WrapperLib files must be available under the MPL 2.0.
   - The rest of your modified version may be under any license you like.
 - You may not remove license notices from any WrapperLib files.
-
-As long as you're following the terms of the license you don't have to bother asking me for permission for stuff. 
-If you make improvements to the library I encourage submitting a PR so more people can benefit from them.  
-
-The content of this wiki is available under the same license.  
+- As long as you're following the terms of the license you don't have to bother asking me for permission for stuff. 
+- The content of this wiki is available under the same license.  

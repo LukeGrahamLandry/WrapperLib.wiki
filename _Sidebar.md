@@ -19,5 +19,6 @@
    - [Alternatives](Registry-Alternatives)
 - [Helpers](Helpers)
 - [Future Plans](Future)
+- [Contributing](Contributing)
 
 # [Contact](http://moddingtutorials.org/discord)

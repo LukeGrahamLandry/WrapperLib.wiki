@@ -41,7 +41,7 @@ If you try to retrieve your config value before it gets loaded, the effects will
 - `server` or `synced`: Since no `MinecraftServer` instance is available it doesn't where to find the world folder. Default values will be returned and an error will be logged.
 - `client`: It will just load then, no problem.
 
-When a `server` or `synced` config loads but cannot find its file in `world/serverconfig` it checks in `minecraft/config` before generating the default file. This allows modpacks to ship their own default configs for your mods.
+When a `server` or `synced` config loads but cannot find its file in `world/serverconfig` it checks in `minecraft/defaultconfigs` before generating the default file. This allows modpacks to ship their own default configs for your mods.
 
 ## Reading Config Values
 

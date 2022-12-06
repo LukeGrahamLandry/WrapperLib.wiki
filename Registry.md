@@ -1,11 +1,10 @@
 - [X] provide an api like Forge's DeferredRegister that can be used from common code
-- [X] builder syntax for registering block items automatically
-- [X] builder syntax for attaching entity attributes during registration 
-- [ ] builder syntax for attaching entity renderers during registration  
-- [ ] builder syntax for registering spawn eggs automatically 
-- [ ] builder syntax for registering block's a tile entity automatically 
-
-I'm not really trying to address any shortcomings of the registry system. I just want to be able to do it from multi-platform code. 
+- builder syntax for chaining registration of related objects
+    - [X] block items
+    - [X] attach entity attributes 
+    - [X] attach entity renderer
+    - [ ] spawn eggs
+    - [ ] tile entity  
 
 ## Usage
 
@@ -35,7 +34,7 @@ Using these is optional.
 
 ### Block 
 
-- Attach a `BlockItem` to your `Block`.
+- Create a `BlockItem` 
     - You can also pass a constructor to this method if you want to use a custom block item of your own class. 
 
 ```java
@@ -45,6 +44,8 @@ BLOCKS.register("example", () -> new Block(BlockBehaviour.Properties.copy(Blocks
 ### EntityType 
 
 - Directly register an `EntityType.Builder` without manually calling the `build` method. 
+- Create a `SpawnEggItem`
+    - You can also pass item properties here if you want to put it in your own creative tab
 - Attach your entity's attributes during registration. 
 - Attach your entity's renderer during registration. 
     - This will be ignored on the dedicated server without ever invoking the supplier (and trying to class load the renderer).
@@ -52,6 +53,7 @@ BLOCKS.register("example", () -> new Block(BlockBehaviour.Properties.copy(Blocks
 
 ```java
 ENTITY.register("modded_cat", EntityType.Builder.of(Cat::new, MobCategory.MONSTER))
-                            .withAttributes(Cat::createAttributes)
-                            .withRenderer(() -> CatRenderer::new);
+                .withAttributes(Cat::createAttributes)
+                .withRenderer(() -> CatRenderer::new)
+                .withSpawnEgg(0xFF0000, 0x0000FF);
 ```

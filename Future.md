@@ -1,4 +1,4 @@
-Some ideas for new features that I may add to WrapperLib. None of these are set in stone and in general the extensions to current modules, listed on their feature pages, will be given priority. 
+Some ideas for new features that I may add to WrapperLib. 
 
 ## Helpers 
 
@@ -17,7 +17,7 @@ context is like config or PlayerDataWrapper or whatever. make an enum
 
 EfficientNetworkSerializer that does reflection magic to just write field values in order because the other side already knows what their names are.
 
-with that i think i'll want a type adapter for bytebuffer, maybe just base64. this will be useful for config/data sync so i can EfficientNetworkSerializer it to a bytebuffer there using the correct gson instance with custom adapters and then when the whole object gets sent over the network it will be delt with elegantly 
+with that i think i'll want a type adapter for bytebuffer, maybe just base64 (can i do base 255 minus whatever unsafe characters?). this will be useful for config/data sync so i can EfficientNetworkSerializer it to a bytebuffer there using the correct gson instance with custom adapters and then when the whole object gets sent over the network it will be delt with elegantly 
 
 ## Example Mod
 
