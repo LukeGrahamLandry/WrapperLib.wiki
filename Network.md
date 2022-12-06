@@ -1,7 +1,6 @@
-- [X] automatically serialize your data class (to json to bytebuffer)
-- [X] send options: client -> server, server -> client, server -> all clients
-- [X] optional handshake system to check if server and client are running compatible same versions of your mod.
-- [X] type adapters for registry objects
+- [X] automatically serialize your data class to a bytebuffer
+- [X] multi-platform handler/sending helpers 
+- [X] optional handshake system to check if server and client are running compatible versions of your mod.
 - [ ] option to register a short id for your packet class
 - [ ] automatic efficient serializer that only writes field values (not names) to buffer
 - [ ] support login packets 

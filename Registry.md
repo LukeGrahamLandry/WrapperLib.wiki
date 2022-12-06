@@ -3,7 +3,7 @@
     - [X] block items
     - [X] attach entity attributes 
     - [X] attach entity renderer
-    - [ ] spawn eggs
+    - [X] spawn eggs
     - [ ] tile entity  
 
 ## Usage

@@ -2,16 +2,31 @@ Players can download WrapperLib from Curseforge, Modrinth or Github Releases.
 
 ## build.gradle
 
-Mod developers must add a gradle dependency. The optimal way to do this depends on which modding gradle plugin you're using. 
+Mod developers must add a gradle dependency.
 
-### **fabric loom**
+```groovy
+repositories {
+    maven { url = "https://maven.lukegrahamlandry.ca" }
+}
+```
 
+### loom
 
-### **forgegradle**
+```groovy
+dependencies {
+    modImplementation group: 'ca.lukegrahamlandry.lib', name: 'WrapperLib-1.19-Fabric', version: '1.0.0'
+}
+```
 
-Forgegradle seems to have trouble coping with obfuscating artifacts that provide sources from maven repositories, I'm not sure why. I tend to just use architectury-loom instead. 
+> There is also a `WrapperLib-1.19-Common` artifact that can be used in the cross platform subproject of multi-loader mods.
 
-### **architectury loom**
+### forgegradle
+
+```groovy
+dependencies {
+    implementation group: fg.deobf('ca.lukegrahamlandry.lib', name: 'WrapperLib-1.19-Forge', version: '1.0.0')
+}
+```
 
 ## Metadata 
 
