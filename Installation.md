@@ -1,4 +1,4 @@
-Players can download WrapperLib from Curseforge, Modrinth or Github Releases.  
+Players can download WrapperLib from [Curseforge](https://www.curseforge.com/minecraft/mc-mods/wrapperlib), [Modrinth](https://modrinth.com/mod/wrapperlib), or [Github Releases](https://github.com/LukeGrahamLandry/WrapperLib/releases).  
 
 ## build.gradle
 

@@ -8,6 +8,10 @@ Even above 1.16, it can NOT be a `record` (the version of Gson shipped with Mine
 
 See [Serialization](Serialization) for more information on what types of data are supported.
 
+### Adding Comments
+
+If you use the `@Comment("description")` annotation on one of your fields, that text will be added as a comment above the field in the generated default config json (created when the file does not exist, the first time someone uses your mod).
+
 ## Building a ConfigWrapper
 
 `ConfigWrapper` has three initialization methods depending what side you want to read the config from. Each requires the data class that should be read from the config file. 
@@ -18,13 +22,17 @@ See [Serialization](Serialization) for more information on what types of data ar
 
 Each of these options returns a `ConfigWrapper<ConfigData>` that can be stored in a static variable. The methods described below are set up like a Builder so they can be chained.
 
+### listOf
+
+Calling `ConfigWrapper#listOf` will cause your config to load a list of your specified type instead of just one object. The config value will default to an empty list unless you call `ConfigWrapper#setDefaultValue` to change it. 
+
 ### File Location
 
 - You must call the `ConfigWrapper#named` method to set the name of the file to read config from. 
 - The file name actually used for your config will include the logical side (from when you created the `ConfigWrapper`). 
 - You can put your config file in a subdirectory of its normal location by calling `ConfigWrapper#dir`
 - If you call `ConfigWrapper#named` with a resource location, instead of a string, the path will be used as the file name and the namespace will be used for the subdirectory. 
-- The file extension can be set by calling `ConfigWrapper#ext` (this does not actually change the data format!) but generally leaving it as the default (.json5) is fine. 
+- The file extension can be set by calling `ConfigWrapper#ext` (this does not actually change the data format!) but generally leaving it as the default (`json5`) is fine. 
 
 The file will be in `[dir]/[name]-[side].[ext]`.
 
@@ -32,16 +40,11 @@ The file will be in `[dir]/[name]-[side].[ext]`.
 
 As long as your `ConfigWrapper` is constructed in time (ie. it is in your mod initializer class or its parent class gets class loaded during your mod initializer), the config values will automatically be loaded at a reasonable time with no extra work from you. 
 
-- `server` or `synced`: `ServerStartingEvent` / `ServerLifecycleEvents.SERVER_STARTING`
-- `client`: `FMLClientSetupEvent` / `ClientModInitializer#onInitializeClient`
+- `client` configs can safely be retrieved at any time. 
+- `server` or `synced` configs are loaded during `ServerStartingEvent` / `ServerLifecycleEvents.SERVER_STARTING`.
 - When a player joins a server, any `synced` configs will be sent their client. 
 
-You can safely retrieve your config anytime after these events. 
-
-If you try to retrieve your config value before it gets loaded, the effects will vary depending on the type. 
-
-- `server` or `synced`: Since no `MinecraftServer` instance is available it doesn't where to find the world folder. Default values will be returned and an error will be logged.
-- `client`: It will just load then, no problem.
+If you try to read `server` or `synced` configs early, no `MinecraftServer` instance will be available, so it won't where to find the world folder. Default values will be returned and an error will be logged.
 
 When a `server` or `synced` config loads but cannot find its file in `world/serverconfig` it checks in `minecraft/defaultconfigs` before generating the default file. This allows modpacks to ship their own default configs for your mods.
 
@@ -55,7 +58,7 @@ This creates an item that will deal a configurable amount of damage (item regist
 
 ```java
 // ExampleModMain.java
-public static ConfigWrapper<ExampleConfigData> CONFIG = ConfigWrapper.server(ExampleConfigData.class).named(MOD_ID);
+public static Supplier<ExampleConfigData> CONFIG = ConfigWrapper.server(ExampleConfigData.class).named(MOD_ID);
 
 // ExampleConfigData.java
 public class ExampleConfigData {

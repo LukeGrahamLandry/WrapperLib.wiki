@@ -5,7 +5,8 @@
 - [X] json format for good support of nested map data structures
 - [X] server checks global folder so modpacks can ship defaults
 - [X] no boilerplate: just write a data class
-- [X] provided json serializers for ResourceLocation, CompoundTag, ItemStack
+- [X] support for top level lists
+- [X] option to put your file in a subdirectory of the config folder
 - [ ] automatic integration with config screen apis
 - [ ] generate english lang file for screens based on comment annotations
 - [ ] min and max values for numbers with annotations
@@ -15,7 +16,6 @@
 - [ ] comment translations
 - [ ] array or map of registry objects that removes missing ones
 - [ ] could be wrapped in data.RegistryObjectGroup or data.RegistryObjectMap that can accept tags as well?
-- [ ] subdirectory support in case you want lots of config files without risk of conflicting with other mods
 - [ ] nice error message for unrecognized fields 
 - [ ] version adapters
 
