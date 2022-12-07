@@ -24,7 +24,7 @@ dependencies {
 
 ```groovy
 dependencies {
-    implementation fg.deobf(group: ('ca.lukegrahamlandry.lib', name: 'WrapperLib-1.19-Forge', version: '1.0.0')) { transitive false }
+    implementation fg.deobf(group: 'ca.lukegrahamlandry.lib', name: 'WrapperLib-1.19-Forge', version: '1.0.0') { transitive false }
 }
 ```
 
