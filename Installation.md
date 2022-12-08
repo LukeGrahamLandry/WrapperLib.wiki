@@ -14,7 +14,7 @@ repositories {
 
 ```groovy
 dependencies {
-    modImplementation(group: 'ca.lukegrahamlandry.lib', name: 'WrapperLib-1.19-Fabric', version: '1.0.0') { transitive false }
+    modImplementation(group: 'ca.lukegrahamlandry.lib', name: 'WrapperLib-1.19-Fabric', version: '1.1.0') { transitive false }
 }
 ```
 
@@ -24,7 +24,7 @@ dependencies {
 
 ```groovy
 dependencies {
-    implementation fg.deobf(group: 'ca.lukegrahamlandry.lib', name: 'WrapperLib-1.19-Forge', version: '1.0.0') { transitive false }
+    implementation fg.deobf(group: 'ca.lukegrahamlandry.lib', name: 'WrapperLib-1.19-Forge', version: '1.1.0') { transitive false }
 }
 ```
 
@@ -66,7 +66,8 @@ If you dislike making players download a separate dependency, you can bundle Wra
 - On Forge, you must exclude `WrapperLibModMain`.
 - On Forge, you must call my init event. See `WrapperLibModMain`.
 - Don't add the dependency to your mod metadata (since it won't get loaded as a mod, the code will just be part of yours).
-- You can safely exclude the packages you don't use to keep your jar small (data, config, network, registry, helper).
+- You can safely exclude the packages you don't use to keep your jar small (data, config, network, registry, helper, keybind).
+  - be aware that some depend on each other. ex. if you call `synced` you need the network package. 
 
 ### Shadowing Alternatives
 

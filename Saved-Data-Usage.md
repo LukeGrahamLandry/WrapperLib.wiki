@@ -66,7 +66,7 @@ This creates an item that will deal an extra heart of damage per Wither killed b
 
 ```java
 // ExampleModMain.java
-public static PlayerDataWrapper<ExampleData> DATA = DataWrapper.player(ExampleData.class).saved().named(MOD_ID);
+public static final PlayerDataWrapper<ExampleData> DATA = DataWrapper.player(ExampleData.class).saved().named(MOD_ID);
 
 // ExampleData.java
 public class ExampleData {

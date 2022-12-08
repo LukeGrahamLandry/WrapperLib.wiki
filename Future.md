@@ -26,8 +26,7 @@ with that i think i'll want a type adapter for bytebuffer, maybe just base64 (ca
 
 ## Type Adapters
 
-- [ ] registry objects
-- [ ] block states
+- block states
 
 ## Loaders
 
@@ -38,12 +37,10 @@ with that i think i'll want a type adapter for bytebuffer, maybe just base64 (ca
 - [ ] one line to load a Map ResourceLocation -> Object from a folder of json files in data packs. 
 - [ ] handle the reload command
 - [ ] optionally sync to client
-
-## Keybinds
-
-- [ ] register from common code
-- [ ] callback on press (client or server)
-- [ ] track whether currently pressed (synced)
+- [ ] configurable merging, don't just use latest all the time
+    - SimpleJsonResourceReloadListener can only give you one object per resource location. 
+    - listResourceStacks gives a map rl -> list of resources. thats how tags cope with the replace option. 
+    - let them give a merge rule which takes two objects of the same resource location and returns one so they can do their own replacing
 
 ## Geckolib Animation Managers
 

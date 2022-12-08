@@ -22,10 +22,6 @@ If you use the `@Comment("description")` annotation on one of your fields, that 
 
 Each of these options returns a `ConfigWrapper<ConfigData>` that can be stored in a static variable. The methods described below are set up like a Builder so they can be chained.
 
-### listOf
-
-Calling `ConfigWrapper#listOf` will cause your config to load a list of your specified type instead of just one object. The config value will default to an empty list unless you call `ConfigWrapper#setDefaultValue` to change it. 
-
 ### File Location
 
 - You must call the `ConfigWrapper#named` method to set the name of the file to read config from. 
@@ -35,6 +31,14 @@ Calling `ConfigWrapper#listOf` will cause your config to load a list of your spe
 - The file extension can be set by calling `ConfigWrapper#ext` (this does not actually change the data format!) but generally leaving it as the default (`json5`) is fine. 
 
 The file will be in `[dir]/[name]-[side].[ext]`.
+
+### Lists & Maps
+
+Calling `ConfigWrapper#listOf` will cause your config to load a list of your originally specified type instead of just one object. The config value will default to an empty list unless you call `ConfigWrapper#setDefaultValue` to change it. 
+
+Calling `ConfigWrapper#mapOf` will cause your config to load a map of strings to your originally specified type instead of just one object. The config value will default to an empty map unless you call `ConfigWrapper#setDefaultValue` to change it. 
+
+If you pass a class to `ConfigWrapper#mapOf` it will be used as the key type. The toString method of this class must preform the json serialization. The normal type adapter will not be called unless you use `Gson#enableComplexMapSerialization` (you can set the Gson instance to use with `ConfigWrapper#withGson`). Examples that work by default: String, UUID, ResourceLocation.
 
 ## Config Loading
 
@@ -58,7 +62,7 @@ This creates an item that will deal a configurable amount of damage (item regist
 
 ```java
 // ExampleModMain.java
-public static Supplier<ExampleConfigData> CONFIG = ConfigWrapper.server(ExampleConfigData.class).named(MOD_ID);
+public static final Supplier<ExampleConfigData> CONFIG = ConfigWrapper.server(ExampleConfigData.class).named(MOD_ID);
 
 // ExampleConfigData.java
 public class ExampleConfigData {

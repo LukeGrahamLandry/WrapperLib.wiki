@@ -17,6 +17,7 @@
 - Registry
    - [Features & Usage](Registry)  
    - [Alternatives](Registry-Alternatives)
+- [Keybinds](Keybinds)
 - [Helpers](Helpers)
 - [Future Plans](Future)
 - [Contributing](Contributing)

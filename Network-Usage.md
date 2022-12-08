@@ -74,7 +74,7 @@ This is the example from [the Fabric wiki's networking tutorial](https://fabricm
 
 ```java
 // HighlightPacket.java
-public class HighlightPacket(BlockPos target) implements ClientSideHandler {
+public class HighlightPacket implements ClientSideHandler {
     BlockPos target;
 
     public HighlightPacket(BlockPos target){
