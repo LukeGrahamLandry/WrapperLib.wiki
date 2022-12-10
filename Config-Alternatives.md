@@ -48,6 +48,3 @@ forge only
 
 ## wisp-forest/owo-lib 
 (fabric only, bloat)
-
-## ZsoltMolnarrr/TinyConfig 
-(fabric only, not synced)

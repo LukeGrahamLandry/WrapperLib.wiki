@@ -37,7 +37,7 @@ dependencies {
 [[dependencies.modid]]
   modId="wrapperlib"
   mandatory=true
-  versionRange="[1.0,2.0)"
+  versionRange="[1.1,2.0)"
   ordering="AFTER"
   side="BOTH"
 ```
@@ -48,7 +48,7 @@ dependencies {
 // ...
 "depends": {
   // ...
-  "wrapperlib": "1.x.x"
+  "wrapperlib": ">=1.1.0"
 }
 ```
 

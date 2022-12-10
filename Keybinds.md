@@ -16,6 +16,8 @@ Start by creating a new KeybindWrapper instance.
 public static final KeybindWrapper key = KeybindWrapper.of(NAME, CATEGORY, GLFW.GLFW_KEY_M)...;
 ```
 
+Your keybind will automaticlly be added to vanilla's controls menu and players can rebind it to whatever they want.  
+
 The following methods can be chained to add behaviour to your key bind. 
 
 ### `synced()`

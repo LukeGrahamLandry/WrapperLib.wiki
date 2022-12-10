@@ -130,6 +130,4 @@ NetworkWrapper.handshake("examplemod", "1", (versionOnServer) -> true, (versionO
 
 This is useful for interfacing with vanilla code. For example, if you create an entity and want to override `Entity#getAddEntityPacket` but include more information than a `ClientboundAddEntityPacket`, you can create a WrapperLib custom packet, with whatever information you want, that you convert directly into a packet vanilla can handle instead of figuring out the correct time to send it yourself. 
 
-> When adding an entity that does not extend `LivingEntity`, be aware that `Entity#recreateFromPacket` does NOT use the delta movement from `ClientboundAddEntityPacket` by default. 
-
-Can also use this for overriding `BlockEntity#getUpdatePacket`. 
+You aan also use this for overriding `BlockEntity#getUpdatePacket`. 
