@@ -38,7 +38,7 @@ Calling `ConfigWrapper#listOf` will cause your config to load a list of your ori
 
 Calling `ConfigWrapper#mapOf` will cause your config to load a map of strings to your originally specified type instead of just one object. The config value will default to an empty map unless you call `ConfigWrapper#setDefaultValue` to change it. 
 
-If you pass a class to `ConfigWrapper#mapOf` it will be used as the key type. The toString method of this class must preform the json serialization. The normal type adapter will not be called unless you use `Gson#enableComplexMapSerialization` (you can set the Gson instance to use with `ConfigWrapper#withGson`). Examples that work by default: String, UUID, ResourceLocation.
+If you pass a class to `ConfigWrapper#mapOf` it will be used as the key type. The toString method of this class must preform the json serialization. The normal type adapter will not be called unless you use `Gson#enableComplexMapSerialization` (you can set the Gson instance to use with `ConfigWrapper#withGson`). Examples that work by default: String, UUID, ResourceLocation. 
 
 ## Config Loading
 
@@ -55,6 +55,19 @@ When a `server` or `synced` config loads but cannot find its file in `world/serv
 ## Reading Config Values
 
 Simply call `ConfigWrapper#get` to retrieve an object of your data class with the values loaded from your config file. 
+
+## Reloading
+
+By default, `server` and `synced` configs will be reloaded when the `/reload` command is used (before data packs are reloaded). Synced configs are also resynced to all players. Note this does not update the previous config object, it creates a new one. So you should call `ConfigWrapper#get` every time you need it, in case the values have changed, instead of caching its result. If the changed config file cannot be parsed, it will be ignored and the old value will continue being used. 
+
+If you want to prevent a certain config from being reloaded, call `ConfigWrapper#noReload` during setup. 
+
+### onLoad(Runnable)
+
+Call this method during setup with a runnable to be called immediately after loading your config.
+
+- `server` or `synced`: when the server starts or when the `/reload` command is used
+- `client`: when the client starts
 
 ## Simple Example
 

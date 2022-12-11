@@ -36,7 +36,7 @@ public class ExampleMessage implements ClientSideHandler, ServerSideHandler {
 
 ### Manually Registered Handlers
 
-Alternatively, if you prefer to keep your data separate from your behaviour, you may manually register a handler method in your mod initializer. Personally I find this annoying but whatever floats your boat. A manually registered handler will take priority over the interface method if both are available for the same class. Only one handler may be registered per class (adding another will overwrite the first). Handlers registered this way will only fire for exactly matching classes, you cannot send an object of a class that extends `ExamplePacket` without registering its own handler. 
+Alternatively, if you prefer to keep your data separate from your behaviour, you may manually register a handler method in your mod initializer. Personally I find this annoying but whatever floats your boat. A manually registered handler will take priority over the interface method if both are available for the same class. Only one handler may be registered per class (adding another will overwrite the first). Handlers registered this way will only fire for exactly matching classes, you cannot send an object of a class that extends `ExampleMessage` without registering its own handler. 
 
 ```java
 NetworkWrapper.registerClientHandler(ExampleMessage.class, (message) -> {
@@ -130,4 +130,4 @@ NetworkWrapper.handshake("examplemod", "1", (versionOnServer) -> true, (versionO
 
 This is useful for interfacing with vanilla code. For example, if you create an entity and want to override `Entity#getAddEntityPacket` but include more information than a `ClientboundAddEntityPacket`, you can create a WrapperLib custom packet, with whatever information you want, that you convert directly into a packet vanilla can handle instead of figuring out the correct time to send it yourself. 
 
-You aan also use this for overriding `BlockEntity#getUpdatePacket`. 
+You can also use this for overriding `BlockEntity#getUpdatePacket`. 

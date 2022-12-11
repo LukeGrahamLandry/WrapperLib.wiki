@@ -1,5 +1,6 @@
 - [Home](Home)
 - [Installation](Installation)
+   - [Shadowing](Shadowing)
 - [Case Studies](Case-Studies)
 - [Serialization](Serialization)
 - Config
@@ -17,6 +18,7 @@
 - Registry
    - [Features & Usage](Registry)  
    - [Alternatives](Registry-Alternatives)
+- [Resources](Resources)
 - [Keybinds](Keybinds)
 - [Helpers](Helpers)
 - [Future Plans](Future)

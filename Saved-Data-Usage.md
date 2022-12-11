@@ -110,3 +110,7 @@ public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity atta
     }
 }
 ```
+
+## NbtDataWrapper
+
+WIP.

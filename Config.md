@@ -7,11 +7,11 @@
 - [X] no boilerplate: just write a data class
 - [X] support for top level lists
 - [X] option to put your file in a subdirectory of the config folder
+- [X] reload server configs with reload command
 - [ ] automatic integration with config screen apis
 - [ ] generate english lang file for screens based on comment annotations
 - [ ] min and max values for numbers with annotations
 - [ ] validator annotation 
-- [ ] reload configs with reload command
 - [ ] reload configs on file change
 - [ ] comment translations
 - [ ] array or map of registry objects that removes missing ones

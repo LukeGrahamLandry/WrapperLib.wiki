@@ -39,7 +39,7 @@ You can register special serialization code for types that require more interest
 
 When converting maps to json, the keys always use their toString method instead of their registered type adapter. So their type adapter must be able to cope with turing that string back into the correct object. You can fix this by calling `GsonBuilder#enableComplexMapKeySerialization`. Instead of being represented as a map of strings to objects they would be represented by an array of object pairs where the first is a key and the second is the value. I don't do this by default because I think it looks uglier since most of the time the keys I end up using will serialize reasonably.  
 
-UUIDs and registry objects (using RegistryObjectTypeAdapterFactory) will work as map keys already. 
+UUID and registry objects (using RegistryObjectTypeAdapterFactory) will work as map keys already. 
 
 ## Adding Type Adapters 
 
