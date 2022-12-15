@@ -1,6 +1,6 @@
 ## Building a DataWrapper
 
-`DataWrapper` has three initialization methods depending what type of object you want to attach data to. 
+`DataWrapper` has different initialization methods depending what type of object you want to attach data to. 
 
 - `GlobalDataWrapper<ExampleData> DATA = DataWrapper.global(ExampleData.class)`
     - one instance of `ExampleData` is stored per server
@@ -32,11 +32,21 @@ Even if you aren't saving to disk, you must set a unique file location to be use
 
 The file will be at `world/data/[dir]/[name].[ext]`.
 
+## MapDataWrappers
+
+Most data wrapper types (`level`, `player`) store a map of keys to values. These have some additional methods you may call to configure them. 
+
 ### splitFiles
 
-When using `level` or `player` data types, you can call `MapDataWrapper#splitFiles` to store each object in a separate file. Instead of a single file storing a map of (resource locations or uuids) to data, there will be many files whose names are (resource locations or uuids) containing one piece of data. This option does nothing if the data is not also `saved`. 
+This method store each object in a separate file. Instead of a single file storing a map of (resource locations or uuids) to data, there will be many files whose names are (resource locations or uuids) containing one piece of data. This option does nothing if the data is not also `saved`. 
 
 The files will be at `world/data/[dir]/[name]/[id].[ext]`
+
+### lazy
+
+This method will have the same effect as `splitFiles`. Additionally, it will not load any of the data when the server starts. An entry's data will only be loaded from the file system when specifically requested by `MapDataWrapper#get` (see Reading Data Values).
+
+This means even if `synced`, retrieving an entry on the client will return default values until it is retrieved at least once on the server side.
 
 ## Data Loading
 
@@ -44,7 +54,7 @@ As long as your `DataWrapper` is constructed in time (ie. it is in your mod init
 
 When a player joins a server, any `synced` data wrappers will be sent their client.  
 
-If you try to retrieve your data value it gets loaded, no `MinecraftServer` instance is available so it won't know where to find the world folder. Default values will be returned and an error will be logged.  
+If you try to retrieve your data value before it gets loaded, no `MinecraftServer` instance is available so it won't know where to find the world folder. Default values will be returned and an error will be logged.  
 
 ## Reading Data Values
 
@@ -58,7 +68,14 @@ Simply call `DataWrapper#get` to retrieve an object of your data class. The `key
 
 Simply retrieve the data object as above and change the values of its fields. 
 
-After changing a value you must call `DataWrapper#setDirty`. This will cause the data to save with the world (if `saved`) and sync to all clients immediately (if `synced`). You can pass a player/level, depending on the type of `DataWrapper`, to only resync that one value; which is more efficient that resending everything.
+After changing a value you must call `DataWrapper#setDirty`. This will cause the data to save with the world (if `saved`) and immediately sync to all clients (if `synced`). You can pass a player/level, depending on the type of `DataWrapper`, to only resync that one value; which is more efficient that resending everything. `setDirty` can only be called on the logical server, the client cannot sync or save anything. 
+
+## Removing Data Values
+
+- Calling `DataWrapper#clear` will DELETE ALL DATA, including the files saved to disk. Be careful!  
+- Calling `MapDataWrapper#remove` and passing in a specific key will delete the data of only that one entry (including its file on the disk).
+
+In both cases the change will be synced to the client by sending the default value. 
 
 ## Simple Example
 
@@ -66,7 +83,7 @@ This creates an item that will deal an extra heart of damage per Wither killed b
 
 ```java
 // ExampleModMain.java
-public static PlayerDataWrapper<ExampleData> DATA = DataWrapper.player(ExampleData.class).saved().named(MOD_ID);
+public static final PlayerDataWrapper<ExampleData> DATA = DataWrapper.player(ExampleData.class).saved().named(MOD_ID);
 
 // ExampleData.java
 public class ExampleData {
@@ -93,3 +110,7 @@ public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity atta
     }
 }
 ```
+
+## NbtDataWrapper
+
+WIP.

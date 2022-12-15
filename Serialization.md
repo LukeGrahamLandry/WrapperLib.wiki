@@ -2,7 +2,7 @@ The main purpose of WrapperLib is to avoid manually writing code to convert info
 
 WrapperLib approaches the task differently. First, your data object is converted into a JSON string by Gson (Google's library). Then, for sending over the network, we just call `FriendlyByteBuf#writeUft` on that string. For saving to NBT, we just call `CompoundTag#putString` on that string. To get the object back we just read out the one string and use Gson to convert it back into an object of a given class. Helpfully the Gson library that does the heavy lifting is included with Minecraft so you don't have to bundle it and make your jar bigger. 
 
-Gson is quite a popular library so you can read up on its docs to learn more about what types of objects it can deal with. Primitives, strings, enums, nested objects (where all fields are supported), collections, arrays, and maps are all fair game. For example, the data structure below would work fine. Even above 1.16, the version of Gson shipped with Minecraft does NOT support `record`s. Your class cannot have `final` fields. 
+Gson is quite a popular library so you can read up on its docs to learn more about what types of objects it can deal with. Primitives, strings, enums, nested objects (where all fields are supported), collections, arrays, and maps are all fair game. For example, the data structure below would work fine. Even above 1.16, the version of Gson shipped with Minecraft (Gson 2.8.9) does NOT support `record`s. Your class cannot have `final` fields. 
 
 ```java
 enum C { D, E, F; }
@@ -39,7 +39,7 @@ You can register special serialization code for types that require more interest
 
 When converting maps to json, the keys always use their toString method instead of their registered type adapter. So their type adapter must be able to cope with turing that string back into the correct object. You can fix this by calling `GsonBuilder#enableComplexMapKeySerialization`. Instead of being represented as a map of strings to objects they would be represented by an array of object pairs where the first is a key and the second is the value. I don't do this by default because I think it looks uglier since most of the time the keys I end up using will serialize reasonably.  
 
-UUIDs and registry objects (using RegistryObjectTypeAdapterFactory) will work as map keys already. 
+UUID and registry objects (using RegistryObjectTypeAdapterFactory) will work as map keys already. 
 
 ## Adding Type Adapters 
 

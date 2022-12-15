@@ -1,6 +1,6 @@
 WIP page.
 
-## architectury api
+## architectury/architectury-api
 
 - multi-platform but doesnt fix the serialization problem
 

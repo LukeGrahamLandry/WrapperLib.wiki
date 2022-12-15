@@ -19,3 +19,7 @@ These apis are not useful for single loader mods but when developing for multipl
 ### isDedicatedServer
 
 - Replaces `FMLLoader#getDist` or `FabricLoader#getEnvironmentType`
+
+### isModLoaded
+
+- Replaces `ModList#isLoaded` or `FabricLoader#isModLoaded`

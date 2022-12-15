@@ -9,15 +9,17 @@ WrapperLib was created with a few goals in mind.
 
 The api is split into several parts. All of which can be called from cross platform code without mod loader specific implementation.  
 
-- [Network](Network): send information between the client and the server.
-- [Config](Config): allow players to configure mod features by editing json files.
-- [Saved Data](Saved-Data): save extra information with world data.
+- [Network](Network-Usage): send information between the client and the server.
+- [Config](Config-Usage): allow players to configure mod features by editing json files.
+- [Saved Data](Saved-Data-Usage): save extra information with world data.
 - [Registry](Registry): an api like Forge's deferred register that can be called from common code.
+- [Resources](Resources): load information from data packs or resource packs. 
+- [Keybinds](Keybinds): react to keyboard input, automatically synced to the server.
 - [Helpers](Helpers): simple utilities for multi-platform mods.
 
 A multi-platform [example mod](https://github.com/LukeGrahamLandry/WrapperLib/tree/1.19/example) if you find it easier to learn from a practical example. 
 
-I also have a page comparing each part of WrapperLib to other modding APIs. If you know of any I'm missing let me know! (especially if you think they're nicer than mine, I'm always looking for ways it can improve).  
+I also have a page comparing parts of WrapperLib to other modding APIs. If you know of any I'm missing let me know! (especially if you think they're nicer than mine, I'm always looking for ways it can improve).  
 
 ## Contact
 

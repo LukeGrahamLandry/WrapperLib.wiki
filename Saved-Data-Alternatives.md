@@ -14,6 +14,11 @@ WIP page.
 - makes you write nbt serialization code
 - makes you write syncing code
 
+## 100MediaJavaDevTeam/CapabilitySyncer
+
+- forge only
+- still boiler plate & nbt serialization 
+
 ## OnyxStudios/Cardinal-Components-API
 
 - fabric only
