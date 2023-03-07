@@ -14,7 +14,7 @@ See [Serialization](Serialization) for more information on what types of data ar
 
 You need to tell WrapperLib what code should be run when your packet message is received on the other side. You can do this by making your message class implement `ServerSideHandler` (if sending from the client to the server) or `ClientSideHandler` (if sending from the server to the client). Each interface has a `handle` method that will be called when the packet is received. You can even implement both on the same class if you want it to be sent both ways (the methods have different signatures because the server has an argument for the player that sent the message). 
 
-When implementing `ClientSideHandler`, it is safe to call client only code (`net.minecraft.client`) even though the class will be initialized on the server. The `handle` method is only called when the packet is received so anything referenced there will not be class loaded earlier. **Doing that seems to not work reliably for reasons I don't understand, Maybe forge is looking at your imports even if the code that uses them never runs. Best to keep client only code in its own class.**
+When implementing `ClientSideHandler`, it is safe to call client only code (`net.minecraft.client`) even though the class will be initialized on the server. The `handle` method is only called when the packet is received so anything referenced there will not be class loaded earlier. **Doing that seems to not work reliably for reasons I don't understand. Maybe forge is looking at your imports even if the code that uses them never runs. Best to keep client only code in its own class.**
 
 ```java
 public class ExampleMessage implements ClientSideHandler, ServerSideHandler {
@@ -67,6 +67,8 @@ There are also some helper methods for easily sending to some common groups of c
 Make sure that the message class has an available handler for the side you're sending to (either implement the interface or register it).  
 
 Helpers that redirect to those `NetworkWrapper` methods are available on the `ClientSideHandler` and `ServerSideHandler` interfaces as well. So you can call `message.sendTo*` if you prefer. This means you can do your whole networking setup without ever directly interacting with `NetworkWrapper`, just implement a `*Handler` interface and call a `sendTo*` method. 
+
+**Trying to send a client bound packet from the client side to the server (wrong direction) while connected to a dedicated server may crash on forge so be careful.**
 
 ## Simple Example
 
